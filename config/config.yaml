@@ -1,0 +1,62 @@
+# Model Configuration
+model:
+  # XGBoost parameters
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    objective: 'binary:logistic'
+    eval_metric: 'auc'
+    random_state: 42
+  
+  # Cross-validation
+  cv_folds: 5
+  test_size: 0.2
+
+# Explainability Settings
+explainability:
+  # SHAP configuration
+  shap:
+    max_display: 20
+    plot_type: 'bar'  # bar, beeswarm, waterfall
+    background_samples: 100
+  
+  # LIME configuration
+  lime:
+    num_features: 10
+    num_samples: 5000
+
+# Bias Detection
+fairness:
+  # Protected attributes to monitor
+  protected_attributes: ['gender', 'race', 'age_group']
+  
+  # Fairness metrics
+  metrics:
+    - demographic_parity
+    - equalized_odds
+    - equal_opportunity
+  
+  # Threshold for flagging bias
+  disparity_threshold: 0.1
+
+# Risk Thresholds
+risk:
+  # Decision thresholds
+  high_risk_threshold: 0.7
+  medium_risk_threshold: 0.4
+  
+  # Confidence levels
+  require_explanation_above: 0.6
+
+# Logging
+logging:
+  level: INFO
+  save_predictions: true
+  save_explanations: true
+
+# Output
+output:
+  reports_dir: 'reports'
+  models_dir: 'models'
+  format: 'html'  # html, json, pdf
